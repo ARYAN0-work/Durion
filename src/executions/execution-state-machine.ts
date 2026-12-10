@@ -15,3 +15,14 @@ export function canTransition(
 ): boolean {
   return allowedTransitions[currentStatus].includes(nextStatus);
 }
+
+export function transitionExecution(
+  currentStatus: ExecutionStatus,
+  nextStatus: ExecutionStatus,
+): ExecutionStatus {
+  if (!canTransition(currentStatus, nextStatus)) {
+    throw new Error(`Invalid execution transition: ${currentStatus} -> ${nextStatus}`);
+  }
+
+  return nextStatus;
+}
