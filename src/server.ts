@@ -1,4 +1,3 @@
-import { createServer } from 'node:http';
 import { WorkflowRegistry } from './application/workflow-registry.js';
 import { createApp } from './app.js';
 
@@ -6,9 +5,8 @@ const PORT = Number(process.env.PORT) || 3000;
 
 const workflowRegistry = new WorkflowRegistry();
 const app = createApp(workflowRegistry);
-const server = createServer(app);
 
-server.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Durion server running on port ${PORT}`);
 });
 
